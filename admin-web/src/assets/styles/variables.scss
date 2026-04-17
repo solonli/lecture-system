@@ -1,0 +1,49 @@
+// 主色调
+$primary-color: #1890FF;
+$success-color: #52C41A;
+$warning-color: #FAAD14;
+$danger-color: #FF4D4F;
+
+// 中性色
+$title-color: #262626;
+$text-color: #595959;
+$secondary-text-color: #8C8C8C;
+$border-color: #D9D9D9;
+$bg-color: #F0F2F5;
+$white: #FFFFFF;
+
+// 字体
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-size-lg: 24px;
+$font-size-md: 20px;
+$font-size-sm: 16px;
+$font-size-base: 14px;
+$font-size-xs: 12px;
+
+// 间距
+$page-padding: 24px;
+$module-gap: 16px;
+$element-gap: 8px;
+
+// 圆角
+$border-radius-lg: 8px;
+$border-radius-md: 4px;
+$border-radius-sm: 2px;
+
+// 阴影
+$card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+$popup-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+$hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+
+// 侧边栏
+$sidebar-width: 220px;
+$sidebar-collapsed-width: 64px;
+$sidebar-bg: #001529;
+$sidebar-text-color: #ffffffb3;
+$sidebar-active-bg: #1890FF;
+$sidebar-active-text: #ffffff;
+
+// 顶部栏
+$header-height: 56px;
+$header-bg: $white;
+$header-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);

@@ -1,0 +1,55 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+
+# Build outputs
+target/
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+docker-compose.prod.yml
+
+# Backup
+backups/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+LICENSE
+
+# SSL
+*.pem
+*.key
+*.crt
+
+# Data
+mysql-data/
+redis-data/
+es-data/
+minio-data/
+rabbitmq-data/

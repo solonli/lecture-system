@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lecture.statistics.mapper.LectureStatisticsMapper">
+
+    <select id="getOverviewStatistics" resultType="java.util.Map">
+        SELECT
+            (SELECT COUNT(*) FROM lecture_info WHERE status != 'DRAFT' AND status != 'CANCELLED') AS totalLectures,
+            (SELECT IFNULL(SUM(enroll_count), 0) FROM lecture_statistics) AS totalEnrollments,
+            (SELECT IFNULL(SUM(sign_in_count), 0) FROM lecture_statistics) AS totalSignIn,
+            (SELECT IFNULL(AVG(avg_rating), 0) FROM lecture_statistics WHERE avg_rating IS NOT NULL) AS avgRating,
+            (SELECT COUNT(*) FROM sys_user WHERE role = 'STUDENT' AND deleted = 0) AS totalStudents,
+            (SELECT COUNT(*) FROM expert_info WHERE status = 'ACTIVE') AS totalExperts
+    </select>
+
+    <select id="getLectureRanking" resultType="java.util.Map">
+        SELECT
+            ls.lecture_id AS lectureId,
+            li.title AS lectureTitle,
+            ls.view_count AS viewCount,
+            ls.enroll_count AS enrollCount,
+            ls.sign_in_count AS signInCount,
+            ls.avg_rating AS avgRating
+        FROM lecture_statistics ls
+        LEFT JOIN lecture_info li ON ls.lecture_id = li.id
+        <where>
+            <choose>
+                <when test="sortBy == 'viewCount'">ORDER BY ls.view_count DESC</when>
+                <when test="sortBy == 'enrollCount'">ORDER BY ls.enroll_count DESC</when>
+                <when test="sortBy == 'signInCount'">ORDER BY ls.sign_in_count DESC</when>
+                <when test="sortBy == 'avgRating'">ORDER BY ls.avg_rating DESC</when>
+                <otherwise>ORDER BY ls.view_count DESC</otherwise>
+            </choose>
+        </where>
+        LIMIT #{limit}
+    </select>
+
+    <select id="getExpertRanking" resultType="java.util.Map">
+        SELECT
+            ei.id AS expertId,
+            ei.name AS expertName,
+            COUNT(DISTINCT li.id) AS lectureCount,
+            IFNULL(AVG(ls.avg_rating), 0) AS avgRating,
+            IFNULL(SUM(ls.enroll_count), 0) AS totalEnrollments
+        FROM expert_info ei
+        LEFT JOIN lecture_info li ON ei.id = li.expert_id AND li.status != 'DRAFT' AND li.status != 'CANCELLED'
+        LEFT JOIN lecture_statistics ls ON li.id = ls.lecture_id
+        WHERE ei.status = 'ACTIVE'
+        GROUP BY ei.id, ei.name
+        ORDER BY avgRating DESC, lectureCount DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="getCategoryDistribution" resultType="java.util.Map">
+        SELECT
+            li.category AS category,
+            COUNT(*) AS lectureCount,
+            IFNULL(SUM(ls.view_count), 0) AS totalViews,
+            IFNULL(SUM(ls.enroll_count), 0) AS totalEnrollments
+        FROM lecture_info li
+        LEFT JOIN lecture_statistics ls ON li.id = ls.lecture_id
+        WHERE li.status != 'DRAFT' AND li.status != 'CANCELLED'
+        GROUP BY li.category
+        ORDER BY lectureCount DESC
+    </select>
+
+    <select id="getTrendData" resultType="java.util.Map">
+        <choose>
+            <when test="period == 'day'">
+                SELECT
+                    DATE(ub.created_at) AS date,
+                    COUNT(*) AS behaviorCount,
+                    COUNT(DISTINCT ub.user_id) AS activeUsers
+                FROM user_behavior ub
+                WHERE ub.created_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
+                GROUP BY DATE(ub.created_at)
+                ORDER BY date ASC
+            </when>
+            <when test="period == 'week'">
+                SELECT
+                    DATE_FORMAT(ub.created_at, '%Y-%u') AS week,
+                    COUNT(*) AS behaviorCount,
+                    COUNT(DISTINCT ub.user_id) AS activeUsers
+                FROM user_behavior ub
+                WHERE ub.created_at >= DATE_SUB(CURDATE(), INTERVAL 12 WEEK)
+                GROUP BY DATE_FORMAT(ub.created_at, '%Y-%u')
+                ORDER BY week ASC
+            </when>
+            <otherwise>
+                SELECT
+                    DATE_FORMAT(ub.created_at, '%Y-%m') AS month,
+                    COUNT(*) AS behaviorCount,
+                    COUNT(DISTINCT ub.user_id) AS activeUsers
+                FROM user_behavior ub
+                WHERE ub.created_at >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
+                GROUP BY DATE_FORMAT(ub.created_at, '%Y-%m')
+                ORDER BY month ASC
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="getStatisticsByDateRange" resultType="java.util.Map">
+        SELECT
+            COUNT(*) AS totalBehaviors,
+            COUNT(DISTINCT user_id) AS activeUsers,
+            COUNT(DISTINCT target_id) AS activeLectures
+        FROM user_behavior
+        WHERE created_at >= #{startDate} AND created_at &lt;= #{endDate}
+    </select>
+
+</mapper>

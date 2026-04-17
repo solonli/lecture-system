@@ -1,0 +1,109 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: lecture-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        file-extension: yml
+    gateway:
+      # 全局跨域配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods: "*"
+            allowed-headers: "*"
+            allow-credentials: true
+            max-age: 3600
+      # 路由规则
+      routes:
+        - id: lecture-auth
+          uri: lb://lecture-auth
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+
+        - id: lecture-user
+          uri: lb://lecture-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+
+        - id: lecture-lecture
+          uri: lb://lecture-lecture
+          predicates:
+            - Path=/api/lecture/**
+          filters:
+            - StripPrefix=1
+
+        - id: lecture-expert
+          uri: lb://lecture-expert
+          predicates:
+            - Path=/api/expert/**
+          filters:
+            - StripPrefix=1
+
+        - id: lecture-enrollment
+          uri: lb://lecture-enrollment
+          predicates:
+            - Path=/api/enrollment/**
+          filters:
+            - StripPrefix=1
+
+        - id: lecture-review
+          uri: lb://lecture-review
+          predicates:
+            - Path=/api/review/**
+          filters:
+            - StripPrefix=1
+
+        - id: lecture-statistics
+          uri: lb://lecture-statistics
+          predicates:
+            - Path=/api/statistics/**
+          filters:
+            - StripPrefix=1
+
+        - id: lecture-notification
+          uri: lb://lecture-notification
+          predicates:
+            - Path=/api/notification/**
+          filters:
+            - StripPrefix=1
+      # 默认过滤器
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+      # 发现服务定位器
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:lecture-system-jwt-secret-key-2024-must-be-at-least-256-bits-long-for-hs256}
+  expiration: 86400000
+  header: Authorization
+  prefix: "Bearer "
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.lecture.gateway: DEBUG

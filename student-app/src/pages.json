@@ -1,0 +1,40 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "讲座大厅" } },
+    { "path": "pages/search/index", "style": { "navigationBarTitleText": "搜索" } },
+    { "path": "pages/lecture/detail", "style": { "navigationBarTitleText": "讲座详情" } },
+    { "path": "pages/enrollment/success", "style": { "navigationBarTitleText": "报名成功" } },
+    { "path": "pages/enrollment/qrcode", "style": { "navigationBarTitleText": "签到码" } },
+    { "path": "pages/live/index", "style": { "navigationBarTitleText": "直播间" } },
+    { "path": "pages/replay/index", "style": { "navigationBarTitleText": "回放" } },
+    { "path": "pages/expert/list", "style": { "navigationBarTitleText": "专家库" } },
+    { "path": "pages/expert/detail", "style": { "navigationBarTitleText": "专家详情" } },
+    { "path": "pages/review/create", "style": { "navigationBarTitleText": "评价讲座" } },
+    { "path": "pages/comment/list", "style": { "navigationBarTitleText": "评论" } },
+    { "path": "pages/mine/index", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/mine/lectures", "style": { "navigationBarTitleText": "我的讲座" } },
+    { "path": "pages/mine/collections", "style": { "navigationBarTitleText": "我的收藏" } },
+    { "path": "pages/mine/certificates", "style": { "navigationBarTitleText": "我的证书" } },
+    { "path": "pages/mine/notifications", "style": { "navigationBarTitleText": "消息中心" } },
+    { "path": "pages/mine/settings", "style": { "navigationBarTitleText": "设置" } },
+    { "path": "pages/login/index", "style": { "navigationBarTitleText": "登录" } }
+  ],
+  "tabBar": {
+    "color": "#8C8C8C",
+    "selectedColor": "#1890FF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "讲座", "iconPath": "static/tab/home.png", "selectedIconPath": "static/tab/home-active.png" },
+      { "pagePath": "pages/expert/list", "text": "专家", "iconPath": "static/tab/expert.png", "selectedIconPath": "static/tab/expert-active.png" },
+      { "pagePath": "pages/mine/notifications", "text": "消息", "iconPath": "static/tab/msg.png", "selectedIconPath": "static/tab/msg-active.png" },
+      { "pagePath": "pages/mine/index", "text": "我的", "iconPath": "static/tab/mine.png", "selectedIconPath": "static/tab/mine-active.png" }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "讲座管理系统",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F0F2F5"
+  }
+}

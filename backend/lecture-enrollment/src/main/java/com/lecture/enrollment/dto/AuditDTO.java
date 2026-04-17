@@ -1,0 +1,19 @@
+package com.lecture.enrollment.dto;
+
+import lombok.Data;
+
+import java.io.Serializable;
+
+/**
+ * 审核DTO
+ */
+@Data
+public class AuditDTO implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 审核备注
+     */
+    private String remark;
+}
